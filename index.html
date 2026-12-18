@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#150a25">
+<title>Моя дівчина — цундере ❤</title>
+<style>
+:root{
+  --pink:#ff5c9e; --pink2:#ff8fc7; --rose:#ffb3d1; --lav:#a78bfa; --gold:#ffd166; --cyan:#7de3f4;
+  --ink:#fff4fa; --mut:#ccb9de; --line:rgba(255,255,255,.11); --glass:rgba(255,255,255,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0a0514;color:var(--ink);
+  font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Inter",sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font-family:inherit;color:inherit}
+::selection{background:rgba(255,92,158,.45);color:#fff}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(1);transform-origin:center;overflow:hidden;background:#120a20;user-select:none}
+#bg{position:absolute;inset:0;background:
+  radial-gradient(820px 560px at 86% 6%,rgba(255,92,158,.30),transparent 62%),
+  radial-gradient(760px 600px at 4% 98%,rgba(139,110,246,.28),transparent 62%),
+  radial-gradient(520px 420px at 52% 108%,rgba(255,209,102,.10),transparent 70%),
+  linear-gradient(158deg,#1d0f31 0%,#150a25 48%,#0b0517 100%)}
+#bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.1px,transparent 1.4px);background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 46%,#000 20%,transparent 82%);mask-image:radial-gradient(ellipse 62% 62% at 50% 46%,#000 20%,transparent 82%);opacity:.7}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(6,2,12,.62) 100%)}
+#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+#progress{position:absolute;top:0;left:0;height:3px;width:8.33%;background:linear-gradient(90deg,#ff5c9e,#a78bfa,#ffd166);z-index:45;transition:width .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(255,92,158,.6)}
+#deck{position:absolute;inset:0;z-index:5}
+.slide{position:absolute;inset:0;padding:46px 62px 72px;opacity:0;visibility:hidden;transform:translateX(46px) scale(.985);
+  transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility .45s;pointer-events:none}
+.slide.active{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*65ms)}
+.slide.active .rv{opacity:1;transform:none}
+.snap .slide,.snap .rv,.snap .dot,.snap .flip-inner,.snap #progress{transition:none!important}
+.snap .rv{opacity:1!important;transform:none!important}
+.snap .slide{opacity:0;transform:none}
+.snap .slide.active{opacity:1;visibility:visible}
+
+/* ---- footer ---- */
+#bar{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;z-index:40;font-size:12.5px;color:#bda6d0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.05em;width:260px;text-transform:uppercase;font-size:11px;color:#c9b3dc}
+.brand svg{width:14px;height:14px;fill:#ff6aa8;filter:drop-shadow(0 0 5px rgba(255,106,168,.8));flex:0 0 auto}
+.dots{display:flex;gap:7px;align-items:center}
+.dot{width:8px;height:8px;border-radius:99px;border:0;background:rgba(255,255,255,.22);cursor:pointer;padding:0;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.dot:hover{background:rgba(255,143,199,.65)}
+.dot.on{width:26px;background:linear-gradient(90deg,#ff5c9e,#ffb86b);box-shadow:0 0 10px rgba(255,92,158,.55)}
+.ctrl{display:flex;align-items:center;gap:8px;width:260px;justify-content:flex-end}
+#counter{font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.09em;color:#ecdcf5;margin-right:7px;font-size:12px}
+.ctrl button{width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.05);color:#f1e4f8;cursor:pointer;font-size:15px;display:grid;place-items:center;transition:all .2s;line-height:1}
+.ctrl button:hover{background:rgba(255,92,158,.22);border-color:rgba(255,92,158,.5)}
+.ctrl button:active{transform:scale(.93)}
+#fsBtn{font-size:14px}
+
+/* ---- shared ---- */
+.sh{margin-bottom:18px;position:relative;z-index:2}
+.sh.row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;
+  color:#ffc0da;background:rgba(255,92,158,.12);border:1px solid rgba(255,92,158,.32);padding:5px 12px;border-radius:999px;margin-bottom:9px}
+.kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.sh h1{font-size:41px;font-weight:800;letter-spacing:-.022em;line-height:1.06;color:#fff7fb;text-shadow:0 6px 28px rgba(255,92,158,.22)}
+.sh h1 em{font-style:normal;background:linear-gradient(100deg,#ff5c9e,#ff9ecb 45%,#c4a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh .sub{margin-top:7px;font-size:14.6px;color:var(--mut);line-height:1.45;max-width:900px}
+.hint{font-size:12.5px;color:#d9c6e8;background:rgba(255,255,255,.05);border:1px dashed rgba(255,143,199,.35);padding:7px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;margin-bottom:4px}
+.hint b{color:#ffc0da}
+
+.card{position:relative;background:linear-gradient(158deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.11);
+  border-radius:18px;padding:18px 20px;overflow:hidden;box-shadow:0 16px 36px -22px rgba(0,0,0,.7)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(340px 120px at 0% 0%,rgba(255,143,199,.14),transparent 70%)}
+.card-head{display:flex;align-items:center;gap:11px;margin-bottom:8px;position:relative;z-index:1}
+.card h3{font-size:18px;font-weight:750;color:#fff4fa;letter-spacing:-.005em;line-height:1.2}
+.card p{font-size:15px;line-height:1.48;color:#cfbede;position:relative;z-index:1}
+.card p b,.tip b{color:#ffd3e7;font-weight:700}
+.ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;background:rgba(255,92,158,.15);border:1px solid rgba(255,92,158,.34);color:#ff96c8}
+.ico svg{width:20px;height:20px}
+.ico.lav{background:rgba(167,139,250,.16);border-color:rgba(167,139,250,.38);color:#c9b6ff}
+.ico.gold{background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.36);color:#ffdc8a}
+.ico.cyan{background:rgba(125,227,244,.13);border-color:rgba(125,227,244,.34);color:#9ceaf8}
+
+.tip{display:flex;gap:10px;align-items:flex-start;padding:11px 16px;border-radius:13px;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.22);
+  font-size:14px;line-height:1.45;color:#efe2d2;margin-top:14px;position:relative;z-index:2}
+.tip .ico{width:28px;height:28px;border-radius:9px}
+.tip .ico svg{width:15px;height:15px}
+
+.bubble{position:relative;background:#fff5fa;color:#32153f;border-radius:16px;padding:12px 16px;font-size:14.6px;font-weight:600;line-height:1.4;box-shadow:0 10px 26px -12px rgba(255,92,158,.65)}
+.bubble b{color:#c2185b}
+.bubble::after{content:"";position:absolute;width:14px;height:14px;background:#fff5fa;bottom:-7px;left:30px;transform:rotate(45deg);border-radius:0 0 4px 0}
+.bubble.right::after{left:auto;right:30px}
+
+/* ---- chibi ---- */
+.chibi{display:block;width:100%;height:auto;overflow:visible}
+.chibi .tail-l{transform-origin:112px 170px;animation:tailL 4.2s ease-in-out infinite}
+.chibi .tail-r{transform-origin:288px 170px;animation:tailR 4.2s ease-in-out infinite}
+@keyframes tailL{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes tailR{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}
+.chibi .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%,97%{transform:scaleY(.07)}}
+.chibi .brow{transform-box:fill-box;transform-origin:center}
+.chibi .blush{animation:blushPulse 3.4s ease-in-out infinite}
+@keyframes blushPulse{0%,100%{opacity:.85}50%{opacity:1}}
+.chibi .anger{transform-box:fill-box;transform-origin:center;animation:angerPulse 1.5s ease-in-out infinite}
+@keyframes angerPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18) rotate(6deg)}}
+.chibi .hearts{transform-box:fill-box;transform-origin:center;animation:heartsFloat 2.6s ease-in-out infinite}
+@keyframes heartsFloat{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(-9px);opacity:.65}}
+.chibi.manual .eye,.chibi.manual .tail-l,.chibi.manual .tail-r{animation:none}
+.chibi.manual .anger,.chibi.manual .hearts,.chibi.manual .blush{animation:none}
+
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes popIn{0%{transform:scale(.86);opacity:0}100%{transform:scale(1);opacity:1}}
+/* ===== 1. title ===== */
+.title{padding:0}
+.t-jp{position:absolute;right:-4px;top:14px;font-family:"Yu Gothic UI","Meiryo","Segoe UI",sans-serif;font-size:190px;font-weight:900;line-height:1;letter-spacing:8px;writing-mode:vertical-rl;
+  color:transparent;-webkit-text-stroke:1.5px rgba(255,143,199,.15);pointer-events:none;z-index:0}
+.t-wrap{position:absolute;inset:0;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:36px 72px 72px;gap:8px}
+.t-left{position:relative;z-index:2}
+.sticker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:750;letter-spacing:.17em;text-transform:uppercase;color:#3a153f;
+  background:linear-gradient(95deg,#ffd166,#ffb3d1);padding:8px 14px;border-radius:9px;transform:rotate(-1.6deg);box-shadow:0 8px 22px -8px rgba(255,190,100,.55);margin-bottom:22px}
+.t-h{font-size:68px;line-height:1.04;font-weight:850;letter-spacing:-.03em;color:#fff7fb;text-shadow:0 10px 40px rgba(255,92,158,.25)}
+.t-h em{font-style:normal;display:inline-block;position:relative;background:linear-gradient(100deg,#ff5c9e 0%,#ff9ecb 38%,#c4a5ff 78%,#ffd166 106%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(255,92,158,.35))}
+.t-h em::after{content:"";position:absolute;left:4px;right:-4px;bottom:6px;height:10px;border-radius:99px;
+  background:linear-gradient(90deg,rgba(255,209,102,.7),rgba(255,92,158,.5),transparent);transform:rotate(-1.3deg);z-index:-1;opacity:.8}
+.t-heart{font-size:38px;color:#ff5c9e;-webkit-text-fill-color:#ff5c9e;margin-left:14px;vertical-align:9px;display:inline-block;animation:beat 1.5s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(255,92,158,.85))}
+@keyframes beat{0%,100%{transform:scale(1)}16%{transform:scale(1.18)}30%{transform:scale(.97)}48%{transform:scale(1.12)}}
+.t-sub{margin-top:18px;font-size:19px;line-height:1.5;color:#d9c6e9;max-width:560px}
+.t-bubble{margin-top:24px;max-width:520px}
+.t-bubble .bubble{display:inline-block;font-size:16px;padding:13px 18px;min-height:50px;line-height:1.4}
+.t-bubble .bubble::after{display:none}
+.caret{display:inline-block;width:2px;height:17px;background:#c2185b;margin-left:3px;vertical-align:-2px;border-radius:2px;animation:caret .85s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.t-meta{display:flex;gap:13px;margin-top:26px;max-width:590px}
+.meta{flex:1;padding:12px 12px 12px 17px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid var(--line);position:relative;overflow:hidden}
+.meta::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:3px;background:linear-gradient(#ff5c9e,#a78bfa)}
+.meta b{display:block;font-size:24px;font-weight:800;color:#fff3f9;letter-spacing:-.02em;line-height:1.1}
+.meta span{display:block;font-size:12.2px;color:#b9a6cc;line-height:1.35;margin-top:3px}
+.t-right{position:relative;justify-self:center;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.halo{position:absolute;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(255,92,158,.36),rgba(167,139,250,.16) 48%,transparent 70%);filter:blur(6px);animation:haloPulse 5s ease-in-out infinite}
+.halo::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:1.5px dashed rgba(255,143,199,.3)}
+@keyframes haloPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.05);opacity:1}}
+.t-chibi{position:relative;z-index:2;width:378px;filter:drop-shadow(0 22px 26px rgba(0,0,0,.45));animation:floaty 4.6s ease-in-out infinite}
+.tag{position:absolute;z-index:3;font-size:12px;font-weight:750;letter-spacing:.06em;padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px);animation:floaty 4s ease-in-out infinite}
+.tag1{top:82px;left:4px;background:rgba(125,227,244,.15);border:1px solid rgba(125,227,244,.45);color:#b9f2fb;transform:rotate(-6deg)}
+.tag2{bottom:86px;right:2px;background:rgba(255,92,158,.18);border:1px solid rgba(255,92,158,.5);color:#ffd0e4;transform:rotate(5deg);animation-delay:-1.8s}
+
+/* ===== 2. what is ===== */
+.s2-grid{display:grid;grid-template-columns:1.24fr .9fr;gap:18px}
+.def-card{position:relative;border-radius:20px;padding:22px 26px 22px 28px;background:linear-gradient(150deg,rgba(255,92,158,.16),rgba(167,139,250,.08) 55%,rgba(255,255,255,.03));
+  border:1px solid rgba(255,143,199,.26);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:340px}
+.def-card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 200px at 100% 0%,rgba(255,209,102,.12),transparent 70%);pointer-events:none}
+.quote-mark{position:absolute;top:-8px;right:18px;font-size:138px;line-height:1;font-family:Georgia,serif;color:rgba(255,143,199,.18);pointer-events:none}
+.def{position:relative;font-size:21.5px;line-height:1.5;color:#f6ebfa;z-index:1}
+.def b{color:#ffd3e7;font-weight:700}
+.ety{position:relative;display:flex;align-items:stretch;gap:10px;margin-top:18px;z-index:1}
+.ety-item{flex:1;background:rgba(11,5,20,.42);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.ety-item .jp{font-family:"Yu Gothic UI","Meiryo","Segoe UI",sans-serif;font-size:17px;font-weight:700;color:#ffb3d1;letter-spacing:.06em}
+.ety-item:nth-child(3) .jp{color:#c9b6ff}
+.ety-item b{font-size:14px;color:#fff;letter-spacing:.02em}
+.ety-item span{font-size:12.8px;line-height:1.35;color:#b8a5ca}
+.ety .plus{display:flex;align-items:center;font-size:24px;font-weight:800;color:#ff8fc7;padding:0 2px}
+.s2-side{display:flex;flex-direction:column;gap:14px}
+.s2-side .card{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 20px}
+.s2-side .card p{font-size:15.2px;line-height:1.5}
+.formula{margin-top:14px;display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:15px;background:linear-gradient(100deg,rgba(255,209,102,.09),rgba(255,92,158,.07));border:1px solid rgba(255,209,102,.24)}
+.f-lbl{font-size:10.5px;font-weight:750;letter-spacing:.18em;text-transform:uppercase;color:#ffd166;writing-mode:vertical-rl;transform:rotate(180deg);line-height:1}
+.f-eq{display:flex;align-items:center;gap:10px;font-size:27px;font-weight:850;letter-spacing:-.01em}
+.f-eq span{color:#8f7aa6;font-weight:600;font-size:20px}
+.f-tsun{color:#9ceaf8}.f-dere{color:#ff9ecb}.f-total{background:linear-gradient(90deg,#ff5c9e,#c4a5ff,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f-note{margin-left:auto;font-size:13px;color:#bda9d0;text-align:right}
+
+/* ===== 3. signs ===== */
+.s3-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;height:408px}
+.s3-grid .card{padding:15px 18px;display:flex;flex-direction:column;justify-content:center}
+.s3-grid .card h3{font-size:17.6px}
+.s3-grid .card p{font-size:14.8px;line-height:1.47}
+.s3-grid .card .card-head{margin-bottom:7px}
+.s3-grid .ico{width:34px;height:34px;border-radius:10px}
+.s3-grid .ico svg{width:18px;height:18px}
+
+/* ===== 4. scale ===== */
+.scale{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:stretch;height:452px}
+.scale-visual{position:relative;border-radius:22px;background:radial-gradient(circle at 50% 46%,rgba(255,92,158,.17),rgba(167,139,250,.06) 55%,rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.scale-visual::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.4px);background-size:18px 18px;opacity:.5;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000,transparent 72%);mask-image:radial-gradient(circle at 50% 45%,#000,transparent 72%)}
+.ring{position:absolute;width:330px;height:330px;border-radius:50%;border:1.5px dashed rgba(255,143,199,.32);top:50%;left:50%;transform:translate(-50%,-56%);animation:spin 40s linear infinite}
+.ring::before{content:"";position:absolute;inset:22px;border-radius:50%;border:1px solid rgba(167,139,250,.25)}
+@keyframes spin{to{transform:translate(-50%,-56%) rotate(360deg)}}
+.sc-chibi{position:relative;z-index:1;width:286px;margin-top:-8px;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45))}
+.mood-pill{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(12,6,22,.72);border:1px solid rgba(255,143,199,.35);font-size:12.5px;font-weight:700;color:#ffe1ef;white-space:nowrap;backdrop-filter:blur(6px);z-index:2}
+.mood-dot{width:8px;height:8px;border-radius:50%;background:#7de3f4;box-shadow:0 0 8px currentColor;transition:background .3s}
+.mood-pct{color:#ffd166;font-variant-numeric:tabular-nums}
+.scale-side{display:flex;flex-direction:column;gap:14px;padding:4px 0}
+.q-label{font-size:11px;font-weight:750;letter-spacing:.17em;text-transform:uppercase;color:#ff9ecb}
+.big-bubble{position:relative;background:#fff5fa;color:#32153f;border-radius:20px 20px 20px 6px;padding:22px 26px;font-size:23px;font-weight:700;line-height:1.38;box-shadow:0 22px 44px -20px rgba(255,92,158,.75);min-height:134px;display:flex;align-items:center}
+.big-bubble::before{content:"“";position:absolute;top:-16px;right:18px;font-family:Georgia,serif;font-size:78px;color:#ffb3d1;line-height:1}
+.big-bubble.pop{animation:bubPop .42s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes bubPop{0%{transform:scale(.96);opacity:.65}100%{transform:scale(1);opacity:1}}
+.meter{display:flex;flex-direction:column;gap:6px}
+.meter-head{display:flex;justify-content:space-between;font-size:12.5px;color:#c8b4da;letter-spacing:.04em}
+.meter-head b{color:#ffd166}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.bar i{display:block;height:100%;width:30%;border-radius:99px;background:linear-gradient(90deg,#7de3f4,#a78bfa,#ff5c9e,#ffd166);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.bar.sm{height:7px}
+.slider-wrap{display:flex;align-items:center;gap:12px;margin-top:2px}
+.sl-end{font-size:11px;font-weight:800;letter-spacing:.14em;flex:0 0 auto}
+.sl-end.tsun{color:#9ceaf8}.sl-end.dere{color:#ff9ecb}
+#dereSlider{-webkit-appearance:none;appearance:none;flex:1;height:28px;background:transparent;cursor:pointer;min-width:0}
+#dereSlider::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(90deg,#7de3f4,#a78bfa 45%,#ff5c9e 75%,#ffd166);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+#dereSlider::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff6fb;border:4px solid #ff5c9e;margin-top:-8px;box-shadow:0 0 0 6px rgba(255,92,158,.2),0 8px 16px -4px rgba(0,0,0,.5)}
+#dereSlider::-moz-range-track{height:12px;border-radius:99px;background:linear-gradient(90deg,#7de3f4,#a78bfa 45%,#ff5c9e 75%,#ffd166)}
+#dereSlider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff6fb;border:4px solid #ff5c9e}
+#dereSlider:focus-visible{outline:2px solid #ffd166;outline-offset:4px;border-radius:99px}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:auto}
+.mini{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+.mini-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:#c0aed3;margin-bottom:7px;gap:4px}
+.mini-head b{color:#ffd3e7;font-size:12px;font-variant-numeric:tabular-nums}
+
+/* ===== 5. flip cards ===== */
+.s5-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:15px;height:420px}
+.flip{position:relative;display:block;width:100%;height:100%;background:none;border:0;cursor:pointer;text-align:left;padding:0}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .62s cubic-bezier(.25,.8,.3,1);transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden}
+.face.front{background:linear-gradient(155deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.13);box-shadow:0 16px 34px -22px rgba(0,0,0,.7);transition:border-color .2s}
+.face.front::before{content:"";position:absolute;inset:0;background:radial-gradient(220px 100px at 100% 0%,rgba(125,227,244,.12),transparent 70%);pointer-events:none}
+.face.front::after{content:"❝";position:absolute;right:14px;bottom:-34px;font-size:104px;font-family:Georgia,serif;line-height:1;color:rgba(255,143,199,.11);pointer-events:none}
+.face.back{transform:rotateY(180deg);background:linear-gradient(145deg,#ff5c9e 0%,#d44bd2 48%,#8a63f5 100%);border:1px solid rgba(255,255,255,.32);box-shadow:0 18px 36px -18px rgba(255,92,158,.65)}
+.face.back::before{content:"❤";position:absolute;right:12px;bottom:-16px;font-size:92px;color:rgba(255,255,255,.14);line-height:1}
+.say-lbl{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ff9ecb;position:relative;z-index:1}
+.face.back .say-lbl{color:#ffe1ef}
+.say{font-size:18.5px;font-weight:700;line-height:1.34;color:#fff4fa;letter-spacing:-.01em;position:relative;z-index:1}
+.mean{font-size:17.6px;font-weight:650;line-height:1.38;color:#fff;position:relative;z-index:1;text-shadow:0 2px 10px rgba(60,10,70,.35)}
+.tap{margin-top:auto;font-size:11.5px;color:#a995bd;display:inline-flex;align-items:center;gap:6px;position:relative;z-index:1}
+.tap b{font-size:14px;color:#ffb3d1}
+.flip:hover .face.front{border-color:rgba(255,143,199,.55)}
+.flip:focus-visible{outline:2px solid #ffd166;outline-offset:3px;border-radius:18px}
+
+/* ===== 6. stages ===== */
+.steps{position:relative;display:flex;justify-content:space-between;align-items:flex-start;padding:0 8px;margin:2px 0 18px}
+.steps-line{position:absolute;left:18px;right:18px;top:21px;height:3px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.steps-line i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#7de3f4,#a78bfa,#ff5c9e,#ffd166);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.stg{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:0;cursor:pointer;width:19%;padding:0;color:#a995bd;transition:color .25s}
+.stg-dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;background:#1c1030;border:1.5px solid rgba(255,255,255,.16);color:#c0aed3;transition:all .3s;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
+.stg b{font-size:13.4px;font-weight:650;text-align:center;line-height:1.25;transition:color .25s}
+.stg:hover .stg-dot{border-color:rgba(255,143,199,.55);color:#ffd3e7}
+.stg.on{color:#fff4fa}
+.stg.on .stg-dot{background:linear-gradient(140deg,#ff5c9e,#a78bfa);border-color:#ffd3e7;color:#fff;box-shadow:0 0 0 6px rgba(255,92,158,.18),0 8px 22px -6px rgba(255,92,158,.7);transform:scale(1.08)}
+.stg.on b{color:#fff;font-weight:750}
+.stg.passed .stg-dot{border-color:rgba(255,209,102,.55);color:#ffd166}
+.stg:focus-visible{outline:2px solid #ffd166;outline-offset:4px;border-radius:10px}
+.stg-panel{position:relative;display:flex;gap:22px;align-items:stretch;padding:22px 26px;border-radius:22px;height:414px;
+  background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 46px -28px rgba(0,0,0,.75);overflow:hidden}
+.stg-panel::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 0% 0%,rgba(255,92,158,.14),transparent 70%),radial-gradient(360px 200px at 100% 100%,rgba(167,139,250,.12),transparent 70%);pointer-events:none}
+.stg-panel.pop{animation:panelPop .38s ease}
+@keyframes panelPop{0%{opacity:.55;transform:translateY(7px)}100%{opacity:1;transform:none}}
+.stg-num{font-size:106px;font-weight:850;line-height:.9;letter-spacing:-.05em;background:linear-gradient(160deg,#ff5c9e,#c4a5ff 60%,rgba(255,209,102,.85));-webkit-background-clip:text;background-clip:text;color:transparent;
+  align-self:flex-start;min-width:128px;filter:drop-shadow(0 10px 24px rgba(255,92,158,.3));font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.stg-main{flex:1;display:flex;flex-direction:column;position:relative;z-index:1;min-width:0}
+.stg-top{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.stg-top h3{font-size:26px;font-weight:800;letter-spacing:-.015em;color:#fff6fb}
+.stg-main>p{font-size:17px;line-height:1.55;color:#d4c3e3;max-width:710px}
+.stg-advice{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 16px;border-radius:13px;background:rgba(255,255,255,.045);border:1px dashed rgba(255,255,255,.17);font-size:15.2px;line-height:1.4;color:#dccde9}
+.stg-advice span{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#2a0c26;background:linear-gradient(95deg,#ffd166,#ffb3d1);padding:4px 9px;border-radius:7px}
+.stg-advice b{font-weight:600;color:#f3e8fa}
+.stg-quotes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto;padding-top:14px}
+.stg-quote{background:rgba(11,5,20,.45);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px 14px;display:flex;flex-direction:column;gap:5px}
+.stg-quote span{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9ceaf8}
+.stg-quote b{font-size:14.6px;font-weight:650;line-height:1.4;color:#f2e6f8}
+.stg-quote.pink span{color:#ff9ecb}
+.stg-quote.pink{background:rgba(255,92,158,.09);border-color:rgba(255,143,199,.25)}
+.thermo{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 76px;padding-top:2px}
+.thermo-lbl{font-size:10px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:#a995bd;text-align:center;line-height:1.25}
+.thermo-bar{position:relative;width:18px;flex:1;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);overflow:hidden}
+.thermo-bar i{position:absolute;left:0;right:0;bottom:0;height:12%;border-radius:99px;background:linear-gradient(0deg,#7de3f4,#a78bfa 45%,#ff5c9e 80%,#ffd166);transition:height .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px rgba(255,92,158,.55)}
+.thermo-val{font-size:16px;font-weight:800;color:#ffd166;font-variant-numeric:tabular-nums}
+
+/* ===== 7. care rules ===== */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rule-panel{border-radius:20px;padding:20px 24px 18px;position:relative;overflow:hidden;min-height:352px}
+.rule-panel.do{background:linear-gradient(160deg,rgba(125,227,244,.11),rgba(167,139,250,.06) 50%,rgba(255,255,255,.025));border:1px solid rgba(125,227,244,.28)}
+.rule-panel.dont{background:linear-gradient(160deg,rgba(255,92,158,.13),rgba(255,92,158,.03) 55%,rgba(255,255,255,.02));border:1px solid rgba(255,143,199,.3)}
+.rp-head{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px dashed rgba(255,255,255,.14)}
+.rp-mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:16px;font-weight:800}
+.do .rp-mark{background:rgba(125,227,244,.18);color:#9ceaf8;border:1px solid rgba(125,227,244,.4)}
+.dont .rp-mark{background:rgba(255,92,158,.18);color:#ff9ecb;border:1px solid rgba(255,143,199,.4)}
+.rp-head h3{font-size:20px;font-weight:850;letter-spacing:.08em}
+.do h3{color:#c9f5fc}.dont h3{color:#ffd3e7}
+.rp-sub{margin-left:auto;font-size:12px;color:#a995bd}
+.rule-panel ul{list-style:none;display:flex;flex-direction:column;gap:13px}
+.rule-panel li{position:relative;padding-left:24px;font-size:15.8px;line-height:1.5;color:#d6c6e4}
+.rule-panel li::before{content:"";position:absolute;left:2px;top:8px;width:9px;height:9px;border-radius:50%}
+.do li::before{background:#7de3f4;box-shadow:0 0 10px rgba(125,227,244,.7)}
+.dont li::before{background:#ff5c9e;box-shadow:0 0 10px rgba(255,92,158,.7)}
+.rule-panel li b{color:#fff;font-weight:700}
+
+/* ===== 8. ecg ===== */
+.s8{display:grid;grid-template-columns:1.08fr .92fr;gap:16px;align-items:stretch}
+.ecg-card{border-radius:20px;padding:16px 18px 12px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.ecg-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#ff9ecb;background:rgba(255,92,158,.14);border:1px solid rgba(255,92,158,.35);padding:4px 9px;border-radius:99px}
+.live i{width:6px;height:6px;border-radius:50%;background:#ff5c9e;animation:liveBlink 1.2s ease-in-out infinite}
+@keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.35}}
+.ecg-head b{font-size:13.6px;color:#e9dbf3;font-weight:650}
+.bpm{margin-left:auto;font-size:13px;font-weight:750;color:#ffb3d1;font-variant-numeric:tabular-nums}
+#ecgCanvas{width:100%;height:322px;display:block;border-radius:12px;background:rgba(8,4,16,.35);border:1px solid rgba(255,255,255,.06)}
+.ecg-foot{display:flex;justify-content:space-between;gap:10px;font-size:11.8px;color:#a995bd;margin-top:8px}
+.ecg-arrow{color:#ffd166}
+.s8-side{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:13px}
+.mini-c{padding:14px 16px;display:flex;flex-direction:column;justify-content:center}
+.mini-c .card-head{gap:9px;margin-bottom:6px}
+.mini-c .ico{width:30px;height:30px;border-radius:9px}
+.mini-c .ico svg{width:16px;height:16px}
+.mini-c h3{font-size:15.6px}
+.mini-c p{font-size:13.6px;line-height:1.45}
+
+/* ===== 9. gift ===== */
+.s9-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:282px}
+.g-card{display:flex;flex-direction:column;justify-content:center;padding:20px 19px}
+.g-foot{margin-top:16px;text-align:center;font-size:15.2px;color:#c1aed3;line-height:1.4}
+.g-foot b{color:#ffd3e7}
+.g-card .ico{margin-bottom:12px}
+.g-card h3{font-size:19px;margin-bottom:7px}
+.g-card p{font-size:14.8px;line-height:1.5}
+.g-banner{margin-top:16px;display:flex;align-items:center;gap:18px;padding:18px 24px;border-radius:18px;background:linear-gradient(100deg,rgba(255,92,158,.16),rgba(167,139,250,.1) 60%,rgba(255,209,102,.07));border:1px solid rgba(255,143,199,.3)}
+.g-heart{font-size:42px;line-height:1;color:#ff5c9e;filter:drop-shadow(0 0 16px rgba(255,92,158,.75));animation:beat 1.6s ease-in-out infinite;flex:0 0 auto}
+.g-banner p{font-size:16.6px;line-height:1.46;color:#f0e3f7}
+.g-banner b{color:#ffd3e7}
+
+/* ===== 10. quiz ===== */
+.quiz-state{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.qpill{font-size:12px;font-weight:700;letter-spacing:.04em;padding:7px 13px;border-radius:999px;background:rgba(255,92,158,.13);border:1px solid rgba(255,92,158,.35);color:#ffc0da;white-space:nowrap}
+.qpill.gold{background:rgba(255,209,102,.11);border-color:rgba(255,209,102,.36);color:#ffe0a0}
+.quiz{width:100%;max-width:1060px;margin:2px auto 0;padding:26px 30px 22px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);box-shadow:0 26px 54px -30px rgba(0,0,0,.8);position:relative;overflow:hidden}
+.quiz::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 180px at 0% 0%,rgba(255,92,158,.14),transparent 70%);pointer-events:none}
+.quiz-q{font-size:24px;font-weight:750;line-height:1.32;letter-spacing:-.012em;color:#fff6fb;margin-bottom:18px;min-height:64px;position:relative;z-index:1;display:flex;align-items:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+.opts.hidden{display:none}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;color:#e4d5f0;font-size:15.6px;line-height:1.36;cursor:pointer;transition:all .2s;min-height:64px}
+.opt:hover{background:rgba(255,92,158,.12);border-color:rgba(255,143,199,.5);transform:translateY(-1px)}
+.opt .ltr{width:28px;height:28px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.08);color:#ffb3d1;border:1px solid rgba(255,255,255,.12)}
+.opt.correct{background:rgba(125,227,244,.15);border-color:rgba(125,227,244,.7);color:#fff;box-shadow:0 0 0 3px rgba(125,227,244,.12)}
+.opt.correct .ltr{background:#7de3f4;color:#0b2530;border-color:transparent}
+.opt.wrong{background:rgba(255,92,158,.16);border-color:rgba(255,92,158,.7)}
+.opt.wrong .ltr{background:#ff5c9e;color:#fff;border-color:transparent}
+.opt:disabled{cursor:default;transform:none}
+.opts.locked .opt{opacity:.55}
+.opts.locked .opt.correct,.opts.locked .opt.wrong{opacity:1}
+.opts.locked .opt:hover{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.12);transform:none}
+.opts.locked .opt.correct:hover{background:rgba(125,227,244,.15);border-color:rgba(125,227,244,.7)}
+.opts.locked .opt.wrong:hover{background:rgba(255,92,158,.16);border-color:rgba(255,92,158,.7)}
+.quiz-fb{min-height:48px;margin-top:14px;font-size:15px;line-height:1.45;color:#c9b6da;opacity:0;transition:opacity .3s;position:relative;z-index:1}
+.quiz-fb.show{opacity:1}
+.quiz-fb b{color:#ffd166}
+.quiz-fb.ok b{color:#9ceaf8}
+.quiz-fb.bad b{color:#ff9ecb}
+.quiz-foot{display:flex;justify-content:flex-end;margin-top:8px;position:relative;z-index:1}
+.next-q{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:12px;border:0;cursor:pointer;font-size:14.6px;font-weight:750;color:#2a0c26;background:linear-gradient(95deg,#ffd166,#ff9ecb);box-shadow:0 12px 26px -12px rgba(255,180,84,.65);transition:all .2s}
+.next-q:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}
+.next-q:disabled{opacity:.35;cursor:default;box-shadow:none}
+
+/* ===== 11. summary ===== */
+.s11-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:20px 18px 18px 22px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.11);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#ff5c9e,#a78bfa,#ffd166)}
+.stat b{display:block;font-size:52px;font-weight:850;line-height:1;letter-spacing:-.03em;background:linear-gradient(100deg,#ff9ecb,#c4a5ff 55%,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.stat span{display:block;font-size:14.2px;line-height:1.44;color:#c6b3d8}
+.s11-quote{margin-top:16px;position:relative;padding:24px 28px 24px 78px;border-radius:18px;background:linear-gradient(110deg,rgba(255,92,158,.14),rgba(167,139,250,.08));border:1px solid rgba(255,143,199,.26);display:flex;align-items:center;min-height:126px}
+.q-open{position:absolute;left:22px;top:-2px;font-family:Georgia,serif;font-size:118px;line-height:1;color:rgba(255,143,199,.35);pointer-events:none}
+.s11-quote p{font-size:20px;line-height:1.48;color:#f2e6f8}
+.s11-quote b{color:#ffd3e7}
+.evid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.ev{display:flex;align-items:center;gap:9px;padding:15px 17px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid var(--line);font-size:14.8px;line-height:1.35;color:#d9c8e6}
+.ev-heart{color:#ff5c9e;font-size:17px;flex:0 0 auto;filter:drop-shadow(0 0 6px rgba(255,92,158,.7))}
+
+/* ===== 12. final ===== */
+.final{display:flex;align-items:center;justify-content:center;padding-bottom:74px}
+.fin-wrap{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.fin-wrap .kicker{margin-bottom:14px}
+.fin-h{font-size:56px;line-height:1.07;font-weight:850;letter-spacing:-.028em;color:#fff7fb;text-shadow:0 10px 44px rgba(255,92,158,.28)}
+.fin-h em{font-style:normal;background:linear-gradient(100deg,#ff5c9e,#ffb3d1 40%,#c4a5ff 75%,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(255,92,158,.35))}
+.fin-sub{margin-top:14px;font-size:17.6px;color:#d9c7e8;line-height:1.45}
+.heart-zone{position:relative;margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.heart-btn{position:relative;width:152px;height:152px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 42%,rgba(255,92,158,.26),rgba(167,139,250,.08) 60%,transparent 72%);cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .2s}
+.heart-btn:hover{transform:scale(1.05)}
+.heart-btn:active{transform:scale(.96)}
+.heart-btn:focus-visible{outline:2px solid #ffd166;outline-offset:4px}
+.heart-btn svg{width:92px;height:92px;animation:beatBig 1.5s ease-in-out infinite;filter:drop-shadow(0 12px 24px rgba(255,77,141,.55));position:relative;z-index:2}
+@keyframes beatBig{0%,100%{transform:scale(1)}16%{transform:scale(1.1)}30%{transform:scale(.97)}46%{transform:scale(1.06)}}
+.hring{position:absolute;left:50%;top:50%;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;border:1.5px solid rgba(255,143,199,.6);pointer-events:none;animation:hring 2.6s ease-out infinite}
+.hring.r2{animation-delay:1.3s}
+@keyframes hring{0%{transform:scale(.8);opacity:.8}100%{transform:scale(2.1);opacity:0}}
+.heart-hint{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#bda9d0;position:relative;z-index:2}
+.fin-msg{margin-top:8px;min-height:70px;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:4px;align-items:center}
+.fin-msg.show{opacity:1;transform:none}
+.fin-msg b{font-size:20px;color:#ffd3e7;letter-spacing:.01em}
+.fin-msg span{font-size:15.6px;color:#d3c1e3}
+.fin-src{margin-top:6px;font-size:12.6px;color:#a08cb4;letter-spacing:.02em}
+.fin-src span{color:#ffb3d1;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;margin-right:6px}
+.fly{position:absolute;left:50%;top:76px;font-size:22px;color:#ff6aa8;pointer-events:none;z-index:5;animation:fly 1.7s cubic-bezier(.15,.6,.3,1) forwards;text-shadow:0 0 12px rgba(255,92,158,.8)}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(var(--s)) rotate(var(--r))}}
+
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="progress"></div>
+  <main id="deck">
+    <section class="slide" data-title="Титул">
+      <div class="t-jp" aria-hidden="true">ツンデレ</div>
+      <div class="t-wrap">
+        <div class="t-left">
+          <div class="sticker rv" style="--d:0"><span>✦</span> невелике дослідження серця</div>
+          <h1 class="t-h rv" style="--d:1">Моя дівчина —<br><em>цундере</em><span class="t-heart">❤</span></h1>
+          <p class="t-sub rv" style="--d:2">Або як зрозуміти найколючіше серце,<br>яке насправді належить тобі.</p>
+          <div class="t-bubble rv" style="--d:3">
+            <div class="bubble"><span id="titleLine">Б-дурень! Не думай, що я тебе чекала!</span><span class="caret"></span></div>
+          </div>
+          <div class="t-meta rv" style="--d:4">
+            <div class="meta"><b>12</b><span>слайдів-визнань</span></div>
+            <div class="meta"><b>100%</b><span>щиро, хоч і крізь «відчепись»</span></div>
+            <div class="meta"><b>1</b><span>дуже особлива дівчина</span></div>
+          </div>
+        </div>
+        <div class="t-right rv" style="--d:2">
+          <div class="halo"></div>
+          <div class="chibi-slot t-chibi"></div>
+          <div class="tag tag1">цун-цун</div>
+          <div class="tag tag2">дере-дере</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Що таке цундере">
+      <div class="sh rv" style="--d:0">
+        <span class="kicker">Теорія</span>
+        <h1>Хто така <em>цундере</em>?</h1>
+      </div>
+      <div class="s2-grid">
+        <div class="def-card rv" style="--d:1">
+          <div class="quote-mark">“</div>
+          <p class="def">Цундере — це персонажка, яка <b>спочатку поводиться холодно, різко чи навіть вороже</b>, але поступово розкриває теплі, закохані почуття.</p>
+          <div class="ety">
+            <div class="ety-item"><span class="jp">ツンツン</span><b>цун-цун</b><span>«колючий, різкий, відсторонений»</span></div>
+            <div class="plus">+</div>
+            <div class="ety-item"><span class="jp">デレデレ</span><b>дере-дере</b><span>«танути від ніжності, закоханий»</span></div>
+          </div>
+        </div>
+        <div class="s2-side">
+          <div class="card rv" style="--d:2">
+            <div class="card-head">
+              <div class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M12 3c-2.5 3-2.5 15 0 18M3.5 9h17M3.5 15h17"/></svg></div>
+              <h3>Це як кокос</h3>
+            </div>
+            <p>Тверда шорстка шкаралупа — і <b>солодка середина</b>. Більшість людей бачать лише шкаралупу. Тобі пощастило набагато більше.</p>
+          </div>
+          <div class="card rv" style="--d:3">
+            <div class="card-head">
+              <div class="ico lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-2.9 7.7-7 9-4.1-1.3-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+              <h3>Не плутай із грубістю</h3>
+            </div>
+            <p>Цундере не байдужа. Вона <b>соромиться своїх почуттів</b> і ховає їх за колючістю — а це зовсім інше.</p>
+          </div>
+        </div>
+      </div>
+      <div class="formula rv" style="--d:4">
+        <span class="f-lbl">формула</span>
+        <div class="f-eq"><b class="f-tsun">ЦУН</b><span>+</span><b class="f-dere">ДЕРЕ</b><span>=</span><b class="f-total">ЦУНДЕРЕ</b></div>
+        <span class="f-note">колючий фасад + ніжне серце = вона</span>
+      </div>
+    </section>
+
+    <!--S3-->
+    <section class="slide" data-title="Як розпізнати">
+      <div class="sh row rv" style="--d:0">
+        <div><span class="kicker">Практика</span><h1>Як розпізнати <em>цундере</em></h1></div>
+        <span class="hint">шість <b>надійних</b> маркерів</span>
+      </div>
+      <div class="s3-grid">
+        <div class="card rv" style="--d:1">
+          <div class="card-head"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><h3>Різкі слова</h3></div>
+          <p>«Відчепись», «дурень», «не твоє діло» — це <b>щит</b>. За ним зазвичай ховається «мені страшно, що ти мені небайдужий».</p>
+        </div>
+        <div class="card rv" style="--d:2">
+          <div class="card-head"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-9-8.6C1.4 8 3.2 5 6.3 5c2 0 3.6 1.1 5.7 3.2C14.1 6.1 15.7 5 17.7 5c3.1 0 4.9 3 3.3 6.4C19 15.7 12 20 12 20z"/></svg></div><h3>Червоні щоки та вуха</h3></div>
+          <p>Слова брешуть, а тіло — ні: щоки палають, кінчики вух червоніють, а погляд тікає саме тоді, коли ти дивишся.</p>
+        </div>
+        <div class="card rv" style="--d:3">
+          <div class="card-head"><div class="ico lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></div><h3>Погляд скоса</h3></div>
+          <p>Коли ти не бачиш, вона дивиться на тебе. Варто обернутися — і вона вже «зайнята чимось іншим».</p>
+        </div>
+        <div class="card rv" style="--d:4">
+          <div class="card-head"><div class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg></div><h3>Турбота «випадково»</h3></div>
+          <p>«Просто зайве» купила твоє улюблене. «Випадково» знає твій розклад. «Не для тебе» — але віддає тобі.</p>
+        </div>
+        <div class="card rv" style="--d:5">
+          <div class="card-head"><div class="ico cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div><h3>Мова-шифр</h3></div>
+          <p>«Не думай, що...», «мені все одно», «роби що хочеш» — три фрази, що перекладаються однією: <b>«ти мені важливий»</b>.</p>
+        </div>
+        <div class="card rv" style="--d:6">
+          <div class="card-head"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div><h3>Тепліє тільки з тобою</h3></div>
+          <p>З іншими — стіна. З тобою — дозволяє собі сміятися, дражнити й бути справжньою. Це не дрібниця, це <b>привілей</b>.</p>
+        </div>
+      </div>
+      <div class="tip rv" style="--d:7">
+        <div class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.4 5.3 5.6.6-4.2 3.9 1.2 5.7L12 15.7 7 18.5l1.2-5.7L4 8.9l5.6-.6L12 3z"/></svg></div>
+        <span><b>Головний маркер:</b> вона поводиться різко, але не зникає. Байдужість — це коли людина йде, а цундере — коли людина стоїть на місці й супиться.</span>
+      </div>
+    </section>
+
+    <!--S4-->
+    <section class="slide" data-title="Шкала ЦУН ↔ ДЕРЕ">
+      <div class="sh row rv" style="--d:0">
+        <div><span class="kicker">Інтерактив</span><h1>Шкала <em>ЦУН ↔ ДЕРЕ</em></h1></div>
+        <span class="hint">потягни <b>повзунок</b> праворуч</span>
+      </div>
+      <div class="scale">
+        <div class="scale-visual rv" style="--d:1">
+          <div class="ring"></div>
+          <div class="chibi-slot sc-chibi" id="chibiScale"></div>
+          <div class="mood-pill"><span class="mood-dot"></span><span id="scaleMood">Колючки</span><span class="mood-pct" id="scalePct">30%</span></div>
+        </div>
+        <div class="scale-side rv" style="--d:2">
+          <div class="q-label">вона каже...</div>
+          <div class="big-bubble"><span id="scaleQuote">Не думай, що я тебе чекала. Я просто... проходила повз.</span></div>
+          <div class="meter">
+            <div class="meter-head"><span>Рівень ДЕРЕ</span><b id="derePct">30%</b></div>
+            <div class="bar"><i id="dereBar" style="width:30%"></i></div>
+          </div>
+          <div class="slider-wrap">
+            <span class="sl-end tsun">ЦУН</span>
+            <input id="dereSlider" type="range" min="0" max="100" value="30" step="1" aria-label="Рівень цундере: від ЦУН до ДЕРЕ">
+            <span class="sl-end dere">ДЕРЕ</span>
+          </div>
+          <div class="bars">
+            <div class="mini"><div class="mini-head"><span>Гордість</span><b id="pridePct">70%</b></div><div class="bar sm"><i id="prideBar" style="width:70%"></i></div></div>
+            <div class="mini"><div class="mini-head"><span>Тепло</span><b id="warmPct">30%</b></div><div class="bar sm"><i id="warmBar" style="width:30%"></i></div></div>
+            <div class="mini"><div class="mini-head"><span>Сором'язливість</span><b id="shyPct">60%</b></div><div class="bar sm"><i id="shyBar" style="width:60%"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Словник перекладу">
+      <div class="sh row rv" style="--d:0">
+        <div><span class="kicker">Розшифровка</span><h1>Що вона каже — <em>і що це означає</em></h1></div>
+        <span class="hint">натисни на <b>картку</b>, щоб перекласти</span>
+      </div>
+      <div class="s5-grid">
+        <button class="flip rv" type="button" style="--d:1">
+          <div class="flip-inner">
+            <div class="face front"><span class="say-lbl">вона каже</span><p class="say">«Не думай, що я це для тебе готувала!»</p><span class="tap">перекласти <b>↻</b></span></div>
+            <div class="face back"><span class="say-lbl">насправді це означає</span><p class="mean">«Я готувала це для тебе. І хвилювалася, чи смачно.»</p></div>
+          </div>
+        </button>
+        <button class="flip rv" type="button" style="--d:2">
+          <div class="flip-inner">
+            <div class="face front"><span class="say-lbl">вона каже</span><p class="say">«Та йди вже, чого стоїш?»</p><span class="tap">перекласти <b>↻</b></span></div>
+            <div class="face back"><span class="say-lbl">насправді це означає</span><p class="mean">«Залишся. Будь ласка.»</p></div>
+          </div>
+        </button>
+        <button class="flip rv" type="button" style="--d:3">
+          <div class="flip-inner">
+            <div class="face front"><span class="say-lbl">вона каже</span><p class="say">«Мені все одно.»</p><span class="tap">перекласти <b>↻</b></span></div>
+            <div class="face back"><span class="say-lbl">насправді це означає</span><p class="mean">«Мені не все одно. Зовсім.»</p></div>
+          </div>
+        </button>
+        <button class="flip rv" type="button" style="--d:4">
+          <div class="flip-inner">
+            <div class="face front"><span class="say-lbl">вона каже</span><p class="say">«Ти такий дурень.»</p><span class="tap">перекласти <b>↻</b></span></div>
+            <div class="face back"><span class="say-lbl">насправді це означає</span><p class="mean">«Ти мені подобаєшся. Дуже.»</p></div>
+          </div>
+        </button>
+        <button class="flip rv" type="button" style="--d:5">
+          <div class="flip-inner">
+            <div class="face front"><span class="say-lbl">вона каже</span><p class="say">«Не думай, що я переживаю!»</p><span class="tap">перекласти <b>↻</b></span></div>
+            <div class="face back"><span class="say-lbl">насправді це означає</span><p class="mean">«Я переживаю. За тебе.»</p></div>
+          </div>
+        </button>
+        <button class="flip rv" type="button" style="--d:6">
+          <div class="flip-inner">
+            <div class="face front"><span class="say-lbl">вона каже</span><p class="say">«Роби що хочеш.»</p><span class="tap">перекласти <b>↻</b></span></div>
+            <div class="face back"><span class="say-lbl">насправді це означає</span><p class="mean">«Тільки спершу спитай мене. І вдягни шапку.»</p></div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!--S6-->
+    <section class="slide" data-title="П'ять стадій відтавання">
+      <div class="sh row rv" style="--d:0">
+        <div><span class="kicker">Хронологія</span><h1>Як тане цундере: <em>5 стадій</em></h1></div>
+        <span class="hint">перемикай <b>стадії</b> на лінії</span>
+      </div>
+      <div class="steps rv" style="--d:1" id="stepsWrap">
+        <div class="steps-line"><i id="stepsFill"></i></div>
+        <button class="stg on" type="button" data-i="0"><span class="stg-dot">1</span><b>Крижана фортеця</b></button>
+        <button class="stg" type="button" data-i="1"><span class="stg-dot">2</span><b>Перша тріщина</b></button>
+        <button class="stg" type="button" data-i="2"><span class="stg-dot">3</span><b>Таємна турбота</b></button>
+        <button class="stg" type="button" data-i="3"><span class="stg-dot">4</span><b>Зворотний цун</b></button>
+        <button class="stg" type="button" data-i="4"><span class="stg-dot">5</span><b>ДЕРЕ наодинці</b></button>
+      </div>
+      <div class="stg-panel rv" style="--d:2">
+        <div class="stg-num" id="stgNum">01</div>
+        <div class="stg-main">
+          <div class="stg-top"><h3 id="stgName">Крижана фортеця</h3></div>
+          <p id="stgDesc">Тримає дистанцію, відповідає коротко, може різко обірвати розмову. Це не ти їй неприємний — це мури, які захищають дуже ніжний всесвіт усередині.</p>
+          <div class="stg-advice"><span>тобі</span><b id="stgAdvice">Не тисни. Просто будь поруч — передбачувано й спокійно.</b></div>
+          <div class="stg-quotes">
+            <div class="stg-quote"><span>вона каже</span><b id="stgQuote">«Не стій поруч.»</b></div>
+            <div class="stg-quote pink"><span>це означає</span><b id="stgMean">«Я ще не готова підпустити тебе близько.»</b></div>
+          </div>
+        </div>
+        <div class="thermo">
+          <div class="thermo-lbl">Тепло серця</div>
+          <div class="thermo-bar"><i id="thermoFill" style="height:12%"></i></div>
+          <div class="thermo-val" id="thermoVal">−10°</div>
+        </div>
+      </div>
+    </section>
+
+    <!--S7-->
+    <section class="slide" data-title="Інструкція з догляду">
+      <div class="sh row rv" style="--d:0">
+        <div><span class="kicker">Керівництво</span><h1>Інструкція з догляду за <em>цундере</em></h1></div>
+        <span class="hint">перевірено <b>на практиці</b></span>
+      </div>
+      <div class="rules">
+        <div class="rule-panel do rv" style="--d:1">
+          <div class="rp-head"><span class="rp-mark">✓</span><h3>РОБИ</h3><span class="rp-sub">це справді працює</span></div>
+          <ul>
+            <li><b>Слухай, що вона робить,</b> а не лише що каже. Вчинки — її справжня мова.</li>
+            <li><b>Помічай дрібниці й дякуй щиро:</b> «дякую, що ти є» ламає будь-яку броню.</li>
+            <li><b>Дай їй спосіб зберегти обличчя:</b> жартуй у відповідь, не тисни на неї.</li>
+            <li><b>Обіймай частіше.</b> Їй важко сказати словами — дотик говорить за неї.</li>
+          </ul>
+        </div>
+        <div class="rule-panel dont rv" style="--d:2">
+          <div class="rp-head"><span class="rp-mark">✕</span><h3>НЕ РОБИ</h3><span class="rp-sub">це все зруйнує</span></div>
+          <ul>
+            <li><b>Не сперечайся з формою.</b> Сперечайся лише з суттю, і то ніжно.</li>
+            <li><b>Не змушуй визнавати почуття при свідках</b> — це її найгірша зона.</li>
+            <li><b>Не приймай колючі слова на свій рахунок:</b> це не про тебе, це про її страх.</li>
+            <li><b>Не зникай і не мовчи годинами</b> — вона вже накрутила собі найгірше.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip rv" style="--d:3">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-9-8.6C1.4 8 3.2 5 6.3 5c2 0 3.6 1.1 5.7 3.2C14.1 6.1 15.7 5 17.7 5c3.1 0 4.9 3 3.3 6.4C19 15.7 12 20 12 20z"/></svg></div>
+        <span><b>Головне правило:</b> за кожним «відчепись» стоїть ледь чутне «не йди». Почуй саме друге.</span>
+      </div>
+    </section>
+
+    <!--S8-->
+    <section class="slide" data-title="Детектор щастя">
+      <div class="sh row rv" style="--d:0">
+        <div><span class="kicker">Детектор</span><h1>Як зрозуміти, що вона <em>щаслива</em></h1></div>
+        <span class="hint">живий <b>пульс</b> ліворуч</span>
+      </div>
+      <div class="s8">
+        <div class="ecg-card rv" style="--d:1">
+          <div class="ecg-head">
+            <span class="live"><i></i>LIVE</span>
+            <b>Пульс: спокійний</b>
+            <span class="bpm">♥ 72</span>
+          </div>
+          <canvas id="ecgCanvas"></canvas>
+          <div class="ecg-foot"><span>вона поруч і не показує вигляду</span><span class="ecg-arrow">ти зробив щось миле → стрибок</span></div>
+        </div>
+        <div class="s8-side">
+          <div class="card mini-c rv" style="--d:2">
+            <div class="card-head"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-9-8.6C1.4 8 3.2 5 6.3 5c2 0 3.6 1.1 5.7 3.2C14.1 6.1 15.7 5 17.7 5c3.1 0 4.9 3 3.3 6.4C19 15.7 12 20 12 20z"/></svg></div><h3>Червоні кінчики вух</h3></div>
+            <p>Найчесніший індикатор. Якщо почервоніли — почуття вже поруч, навіть якщо обличчя незадоволене.</p>
+          </div>
+          <div class="card mini-c rv" style="--d:3">
+            <div class="card-head"><div class="ico lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></div><h3>Погляд затримується</h3></div>
+            <p>Дивиться на тебе довше, ніж на інших, і не одразу відводить очі. Це вже майже визнання.</p>
+          </div>
+          <div class="card mini-c rv" style="--d:4">
+            <div class="card-head"><div class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><h3>Дражнить тебе</h3></div>
+            <p>Дражнить лише того, хто справді подобається. Це запрошення пограти, а не критика.</p>
+          </div>
+          <div class="card mini-c rv" style="--d:5">
+            <div class="card-head"><div class="ico cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></div><h3>Твої звички стають її</h3></div>
+            <p>Починає вживати твої слівця й усмішки. Підсвідомість уже все вирішила за неї.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Чому це суперсила">
+      <div class="sh row rv" style="--d:0">
+        <div><span class="kicker">Сенс</span><h1>Чому цундере — це <em>подарунок</em></h1></div>
+        <span class="hint">а не «складний характер»</span>
+      </div>
+      <div class="s9-grid">
+        <div class="card g-card rv" style="--d:1">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.3 5.6.6-4.2 3.9 1.2 5.7L12 15.7 7 18.5l1.2-5.7L4 8.9l5.6-.6L12 3z"/></svg></div>
+          <h3>Щирість</h3>
+          <p>Її тепло не вдаване. Воно <b>заслужене</b> — а тому справжнє, без гри в родину.</p>
+        </div>
+        <div class="card g-card rv" style="--d:2">
+          <div class="ico lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.5-1.8"/></svg></div>
+          <h3>Вірність</h3>
+          <p>Якщо вже пустила до себе — то <b>по-справжньому</b>. Без «наполовину» й запасних варіантів.</p>
+        </div>
+        <div class="card g-card rv" style="--d:3">
+          <div class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div>
+          <h3>Вчинки, а не слова</h3>
+          <p>Її любов можна прочитати: у парасолі, улюбленій їжі, «випадково» вільному вечорі.</p>
+        </div>
+        <div class="card g-card rv" style="--d:4">
+          <div class="ico cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 22l5-2.6L17 22l-1.5-8.5"/></svg></div>
+          <h3>Твоя заслуга</h3>
+          <p>Вона обрала тебе — <b>попри власну гордість</b>. Це дорожче за будь-які слова.</p>
+        </div>
+      </div>
+      <div class="g-banner rv" style="--d:5">
+        <span class="g-heart">♥</span>
+        <p>Колючки — це не характер. <b>Це охорона для дуже ніжного серця</b>, яке колись могло постраждати. Тобі довірили ключ.</p>
+      </div>
+      <p class="g-foot rv" style="--d:6">Не намагайся зняти броню силою — <b>просто стань тим, кому вона сама захоче її віддати.</b></p>
+    </section>
+
+    <!--S10-->
+    <section class="slide" data-title="Міні-тест">
+      <div class="sh row rv" style="--d:0">
+        <div><span class="kicker">Міні-тест</span><h1>Що вона <em>має на увазі?</em></h1></div>
+        <div class="quiz-state">
+          <span class="qpill" id="quizProg">Питання 1 / 4</span>
+          <span class="qpill gold" id="quizScore">Рахунок: 0 / 4</span>
+        </div>
+      </div>
+      <div class="quiz rv" style="--d:1">
+        <div class="quiz-q" id="quizQ">Коли настає момент, що вона каже «дурень»?</div>
+        <div class="opts" id="quizOpts"></div>
+        <div class="quiz-fb" id="quizFb"></div>
+        <div class="quiz-foot"><button class="next-q" id="quizNext" type="button" disabled>Далі →</button></div>
+      </div>
+    </section>
+
+    <!--S11-->
+    <section class="slide" data-title="Підсумки">
+      <div class="sh row rv" style="--d:0">
+        <div><span class="kicker">Підсумки дослідження</span><h1>Що ми <em>з'ясували</em></h1></div>
+        <span class="hint">дані <b>цілком наукові</b></span>
+      </div>
+      <div class="s11-stats">
+        <div class="stat rv" style="--d:1"><b>100%</b><span>фраз «не думай, що...» означають протилежне</span></div>
+        <div class="stat rv" style="--d:2"><b>0%</b><span>байдужості, коли йдеться про тебе</span></div>
+        <div class="stat rv" style="--d:3"><b>1</b><span>людина, якій вона показує справжню себе</span></div>
+        <div class="stat rv" style="--d:4"><b>∞</b><span>причин не відпускати</span></div>
+      </div>
+      <div class="s11-quote rv" style="--d:5">
+        <span class="q-open">“</span>
+        <p>Цундере не каже «кохаю» щодня. <b>Вона показує це щодня</b> — і в цьому вся різниця між словом і подвигом.</p>
+      </div>
+      <div class="evid">
+        <div class="ev rv" style="--d:6"><span class="ev-heart">♥</span> пам'ятає, як ти любиш каву</div>
+        <div class="ev rv" style="--d:7"><span class="ev-heart">♥</span> «випадково» вільна, коли тобі сумно</div>
+        <div class="ev rv" style="--d:8"><span class="ev-heart">♥</span> супиться, але міцно тримає за руку</div>
+      </div>
+    </section>
+
+    <!--S12-->
+    <section class="slide final" data-title="Фінал">
+      <div class="fin-wrap">
+        <span class="kicker rv" style="--d:0">А тепер серйозно</span>
+        <h1 class="fin-h rv" style="--d:1">Моя дівчина — цундере.<br><em>І я її люблю.</em></h1>
+        <p class="fin-sub rv" style="--d:2">Навіть якщо зараз прозвучить «дурень» — це все одно означає «кохаю».</p>
+        <div class="heart-zone rv" style="--d:3" id="heartZone">
+          <button class="heart-btn" id="heartBtn" type="button" aria-label="Натисни на серце">
+            <svg viewBox="0 0 24 24"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa2d2"/><stop offset=".55" stop-color="#ff4d8d"/><stop offset="1" stop-color="#b07cff"/></linearGradient></defs><path d="M12 21s-7.5-4.7-9.6-9.3C.9 8.2 2.9 4.6 6.4 4.6c2.1 0 3.9 1.2 5.6 3.4 1.7-2.2 3.5-3.4 5.6-3.4 3.5 0 5.5 3.6 4 7.1C19.5 16.3 12 21 12 21z" fill="url(#hg)" stroke="#ffe1ef" stroke-width=".7"/></svg>
+            <span class="hring r1"></span><span class="hring r2"></span>
+          </button>
+          <div class="heart-hint" id="heartHint">натисни на серце</div>
+        </div>
+        <div class="fin-msg" id="finalMsg">
+          <b>❤ Вона щойно сказала «кохаю».</b>
+          <span>Дякую, що ти є. Навіть коли супишся. Навіть коли «відчепись».</span>
+        </div>
+        <div class="fin-src rv" style="--d:4">
+          <span>Джерела:</span> 1 щире серце • безліч спільних вечорів • 0 шансів не закохатися
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="bar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.6-9.3C.9 8.2 2.9 4.6 6.4 4.6c2.1 0 3.9 1.2 5.6 3.4 1.7-2.2 3.5-3.4 5.6-3.4 3.5 0 5.5 3.6 4 7.1C19.5 16.3 12 21 12 21z"/></svg>
+      <span>цундере • дослідження</span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="ctrl">
+      <span id="counter">01 / 12</span>
+      <button id="prevBtn" type="button" aria-label="Назад">←</button>
+      <button id="nextBtn" type="button" aria-label="Вперед">→</button>
+      <button id="fsBtn" type="button" aria-label="На весь екран">⛶</button>
+    </div>
+  </footer>
+  <canvas id="petals"></canvas>
+</div>
+
+<template id="chibiTpl">
+<svg class="chibi" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Чібі-дівчина-цундере">
+  <defs>
+    <linearGradient id="gHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#673786"/><stop offset="1" stop-color="#3b1b55"/></linearGradient>
+    <linearGradient id="gEye" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b4de0"/><stop offset=".55" stop-color="#ff5c9e"/><stop offset="1" stop-color="#ffd166"/></linearGradient>
+    <linearGradient id="gBow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ecb"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient>
+    <radialGradient id="gBlush"><stop offset="0" stop-color="#ff6f9f" stop-opacity=".9"/><stop offset="1" stop-color="#ff6f9f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="200" cy="431" rx="118" ry="13" fill="rgba(0,0,0,.38)"/>
+  <g class="tail tail-l"><path d="M108 150 C60 200 46 300 70 392 C76 410 104 414 116 396 C96 330 100 250 136 196 Z" fill="url(#gHair)" stroke="#24102f" stroke-width="5" stroke-linejoin="round"/></g>
+  <g class="tail tail-r"><path d="M292 150 C340 200 354 300 330 392 C324 410 296 414 284 396 C304 330 300 250 264 196 Z" fill="url(#gHair)" stroke="#24102f" stroke-width="5" stroke-linejoin="round"/></g>
+  <path d="M92 200 C84 110 140 62 200 62 C260 62 316 110 308 200 C306 250 296 280 280 292 L120 292 C104 280 94 250 92 200 Z" fill="url(#gHair)" stroke="#24102f" stroke-width="5"/>
+  <g class="body">
+    <path d="M136 322 C146 296 172 286 200 286 C228 286 254 296 264 322 L282 440 L118 440 Z" fill="#33204d" stroke="#24102f" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M170 298 L200 340 L230 298 L218 292 L200 318 L182 292 Z" fill="#fff4fa" stroke="#24102f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M200 336 C186 322 168 328 166 346 C182 355 196 348 200 342 C204 348 218 355 234 346 C232 328 214 322 200 336 Z" fill="url(#gBow)" stroke="#b3245c" stroke-width="3"/>
+    <circle cx="200" cy="338" r="7.5" fill="#ffd166" stroke="#b3245c" stroke-width="2.5"/>
+  </g>
+  <ellipse cx="200" cy="186" rx="96" ry="90" fill="#ffe4d4" stroke="#24102f" stroke-width="5"/>
+  <ellipse cx="106" cy="202" rx="11" ry="17" fill="#ffd9c6" stroke="#24102f" stroke-width="4"/>
+  <ellipse cx="294" cy="202" rx="11" ry="17" fill="#ffd9c6" stroke="#24102f" stroke-width="4"/>
+  <g class="blush">
+    <ellipse cx="144" cy="234" rx="24" ry="12" fill="url(#gBlush)"/>
+    <ellipse cx="256" cy="234" rx="24" ry="12" fill="url(#gBlush)"/>
+  </g>
+  <g class="eye eye-l">
+    <ellipse cx="158" cy="204" rx="25" ry="30" fill="#fff"/>
+    <ellipse cx="160" cy="206" rx="18" ry="23" fill="url(#gEye)"/>
+    <ellipse cx="160" cy="208" rx="8" ry="11" fill="#2a0f3d"/>
+    <circle cx="152" cy="196" r="7" fill="#fff"/><circle cx="168" cy="217" r="3" fill="#fff" opacity=".9"/>
+    <path d="M132 193 C136 171 178 167 186 187" fill="none" stroke="#24102f" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g class="eye eye-r">
+    <ellipse cx="242" cy="204" rx="25" ry="30" fill="#fff"/>
+    <ellipse cx="240" cy="206" rx="18" ry="23" fill="url(#gEye)"/>
+    <ellipse cx="240" cy="208" rx="8" ry="11" fill="#2a0f3d"/>
+    <circle cx="232" cy="196" r="7" fill="#fff"/><circle cx="248" cy="217" r="3" fill="#fff" opacity=".9"/>
+    <path d="M268 193 C264 171 222 167 214 187" fill="none" stroke="#24102f" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <path class="brow brow-l" d="M136 162 L184 173" stroke="#24102f" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path class="brow brow-r" d="M264 162 L216 173" stroke="#24102f" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M100 190 C96 100 144 66 200 66 C256 66 304 100 300 190 C296 160 284 146 268 176 C262 138 246 124 232 164 C226 132 212 122 200 160 C188 124 174 132 168 164 C154 124 138 138 132 176 C116 146 104 160 100 190 Z" fill="url(#gHair)" stroke="#24102f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M100 190 C92 232 96 268 112 296 C116 266 112 238 116 208 Z" fill="url(#gHair)" stroke="#24102f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M300 190 C308 232 304 268 288 296 C284 266 288 238 284 208 Z" fill="url(#gHair)" stroke="#24102f" stroke-width="4" stroke-linejoin="round"/>
+  <g class="ribbon">
+    <path d="M74 186 C52 172 44 194 58 204 C70 212 82 204 86 196 Z" fill="url(#gBow)" stroke="#b3245c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M98 182 C118 166 128 188 114 200 C102 208 90 200 86 192 Z" fill="url(#gBow)" stroke="#b3245c" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="86" cy="192" r="8" fill="#ffd166" stroke="#b3245c" stroke-width="3"/>
+    <path d="M326 186 C348 172 356 194 342 204 C330 212 318 204 314 196 Z" fill="url(#gBow)" stroke="#b3245c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M302 182 C282 166 272 188 286 200 C298 208 310 200 314 192 Z" fill="url(#gBow)" stroke="#b3245c" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="314" cy="192" r="8" fill="#ffd166" stroke="#b3245c" stroke-width="3"/>
+  </g>
+  <path class="mouth" d="M186 251 Q200 243 214 251" fill="none" stroke="#8e2c4f" stroke-width="5" stroke-linecap="round"/>
+  <g class="anger" transform="translate(314,104)">
+    <g fill="none" stroke="#ff4d7d" stroke-width="5.5" stroke-linecap="round">
+      <path d="M-12 -12 Q-4 -12 -4 -4"/><path d="M12 -12 Q4 -12 4 -4"/><path d="M12 12 Q4 12 4 4"/><path d="M-12 12 Q-4 12 -4 4"/>
+    </g>
+  </g>
+  <g class="hearts">
+    <path d="M338 94 c-6 -10 -20 -4 -14 8 l14 16 l14 -16 c6 -12 -8 -18 -14 -8 z" fill="#ff5c9e" stroke="#ffd3e7" stroke-width="2"/>
+    <path d="M60 128 c-4 -7 -14 -3 -10 6 l10 11 l10 -11 c4 -9 -6 -13 -10 -6 z" fill="#ff8fc7" stroke="#ffe1ef" stroke-width="1.5" opacity=".9"/>
+  </g>
+</svg>
+</template>
+
+<script>
+(() => {
+"use strict";
+if (location.search.indexOf('snap') > -1) document.documentElement.classList.add('snap');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const stage = $('#stage');
+const slides = $$('.slide');
+const total = slides.length;
+const hooks = [];
+const onChange = fn => hooks.push(fn);
+const errs = window.__errs = [];
+window.addEventListener('error', e => errs.push(e.message));
+let cur = 0;
+
+function fit(){
+  const s = Math.min(innerWidth / 1280, innerHeight / 720);
+  stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize', fit);
+fit();
+
+/* clone chibi into slots */
+const tpl = $('#chibiTpl');
+$$('.chibi-slot').forEach(sl => sl.appendChild(tpl.content.cloneNode(true)));
+
+/* dots */
+const dotsWrap = $('#dots');
+slides.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'dot';
+  b.setAttribute('aria-label', 'Слайд ' + (i + 1));
+  b.addEventListener('click', () => go(i));
+  dotsWrap.appendChild(b);
+});
+const dots = $$('.dot');
+const bar = $('#progress');
+const counter = $('#counter');
+
+function go(n, silent){
+  n = Math.max(0, Math.min(total - 1, n));
+  slides.forEach((s, i) => s.classList.toggle('active', i === n));
+  dots.forEach((d, i) => d.classList.toggle('on', i === n));
+  cur = n;
+  bar.style.width = ((n + 1) / total * 100) + '%';
+  counter.textContent = String(n + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+  if (!silent) history.replaceState(null, '', '#' + (n + 1));
+  hooks.forEach(f => { try { f(n); } catch (e) { errs.push(String(e)); } });
+}
+
+/* ---------- title typewriter ---------- */
+(() => {
+  const el = $('#titleLine');
+  if (!el) return;
+  const lines = [
+    'Б-дурень! Не думай, що я тебе чекала!',
+    'Не дивись так! Я просто... проходила повз.',
+    'Ой, ти вже тут? Я не тебе чекала!',
+    'Тримай... це не для тебе. Ну, може, і для тебе.'
+  ];
+  let li = 0, pos = 0, del = false;
+  function step(){
+    const full = lines[li];
+    if (!del) {
+      pos++;
+      if (pos > full.length) { del = true; setTimeout(step, 2000); return; }
+    } else {
+      pos--;
+      if (pos <= 0) { del = false; li = (li + 1) % lines.length; setTimeout(step, 380); return; }
+    }
+    el.textContent = full.slice(0, pos);
+    setTimeout(step, del ? 24 : 52);
+  }
+  setTimeout(step, 1500);
+})();
+
+/* ---------- flip cards ---------- */
+$$('.flip').forEach(c => {
+  c.addEventListener('click', () => {
+    const f = c.classList.toggle('flipped');
+    c.setAttribute('aria-pressed', f ? 'true' : 'false');
+  });
+});
+
+/* ---------- dere scale ---------- */
+(() => {
+  const slider = $('#dereSlider');
+  if (!slider) return;
+  const root = $('#chibiScale');
+  const q = root.querySelector('.chibi');
+  const eL = q.querySelector('.eye-l'), eR = q.querySelector('.eye-r');
+  const bL = q.querySelector('.brow-l'), bR = q.querySelector('.brow-r');
+  const blush = q.querySelector('.blush'), anger = q.querySelector('.anger');
+  const hearts = q.querySelector('.hearts'), mouth = q.querySelector('.mouth');
+  q.classList.add('manual');
+  const stages = [
+    { max: 14,  name: 'Крижана фортеця', color: '#7de3f4', quote: 'Хто ти взагалі такий? Не стій поруч.' },
+    { max: 34,  name: 'Колючки',         color: '#7de3f4', quote: 'Не думай, що я тебе чекала. Я просто... проходила повз.' },
+    { max: 54,  name: 'Перша тріщина',   color: '#c4a5ff', quote: 'Не дивись так. Мені просто... байдуже.' },
+    { max: 74,  name: 'Червоні щоки',    color: '#ffd166', quote: 'Це... не для тебе. Але можеш узяти.' },
+    { max: 89,  name: 'Майже дере',      color: '#ff9ecb', quote: 'Добре вже, залишайся. Тільки не думай, що я цього хотіла.' },
+    { max: 100, name: 'ДЕРЕ',            color: '#ff5c9e', quote: 'Я тебе... ну... кохаю. Але це нічого не значить!' }
+  ];
+  const mouths = [
+    'M186 252 Q200 241 214 252',
+    'M189 251 Q194 246 200 250 Q206 246 211 251',
+    'M184 250 Q192 243 200 250 Q208 243 216 250'
+  ];
+  const bub = $('.big-bubble');
+  const dot = root.querySelector('.mood-dot');
+  let lastStage = -1;
+  function upd(){
+    const v = +slider.value, t = v / 100;
+    const es = 0.5 + t * 0.62;
+    eL.style.transform = 'scaleY(' + es.toFixed(3) + ')';
+    eR.style.transform = 'scaleY(' + es.toFixed(3) + ')';
+    const rot = 9 - t * 16;
+    bL.style.transform = 'rotate(' + rot.toFixed(1) + 'deg)';
+    bR.style.transform = 'rotate(' + (-rot).toFixed(1) + 'deg)';
+    blush.style.opacity = (0.12 + t * 0.88).toFixed(2);
+    anger.style.opacity = Math.max(0, 1 - t * 2.2).toFixed(2);
+    anger.style.transform = 'scale(' + (0.7 + (1 - t) * 0.45).toFixed(2) + ')';
+    hearts.style.opacity = Math.max(0, (t - 0.42) * 1.9).toFixed(2);
+    hearts.style.transform = 'translateY(' + (-t * 12).toFixed(1) + 'px) scale(' + (0.8 + t * 0.35).toFixed(2) + ')';
+    mouth.setAttribute('d', t < 0.28 ? mouths[0] : t < 0.68 ? mouths[1] : mouths[2]);
+    const st = stages.find(s => v <= s.max) || stages[stages.length - 1];
+    const si = stages.indexOf(st);
+    $('#scaleQuote').textContent = st.quote;
+    $('#scaleMood').textContent = st.name;
+    $('#scalePct').textContent = v + '%';
+    $('#derePct').textContent = v + '%';
+    $('#dereBar').style.width = v + '%';
+    const pride = 100 - v, warm = v, shy = Math.max(6, Math.round(100 - Math.abs(v - 55) * 1.5));
+    $('#pridePct').textContent = pride + '%'; $('#prideBar').style.width = pride + '%';
+    $('#warmPct').textContent = warm + '%'; $('#warmBar').style.width = warm + '%';
+    $('#shyPct').textContent = shy + '%'; $('#shyBar').style.width = shy + '%';
+    if (dot) { dot.style.background = st.color; dot.style.color = st.color; }
+    if (si !== lastStage) {
+      if (lastStage !== -1 && bub) { bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); }
+      lastStage = si;
+    }
+  }
+  slider.addEventListener('input', upd);
+  upd();
+})();
+
+/* ---------- 5 stages ---------- */
+(() => {
+  const wrap = $('#stepsWrap');
+  if (!wrap) return;
+  const btns = $$('.stg', wrap);
+  const fill = $('#stepsFill');
+  const data = [
+    { name: 'Крижана фортеця', temp: '−10°', h: 12, color: '#7de3f4',
+      desc: 'Тримає дистанцію, відповідає коротко, може різко обірвати розмову. Це не ти їй неприємний — це мури, які захищають дуже ніжний всесвіт усередині.',
+      quote: '«Не стій поруч.»', mean: '«Я ще не готова підпустити тебе близько.»',
+      advice: 'Не тисни. Просто будь поруч — передбачувано й спокійно.' },
+    { name: 'Перша тріщина', temp: '0°', h: 32, color: '#a78bfa',
+      desc: 'Мимоволі всміхається твоєму жарту — і тут же вдає, що то був кашель. Уперше дозволяє собі побути поруч довше, ніж «випадково».',
+      quote: '«Це був кашель, а не сміх!»', mean: '«З тобою мені справді весело.»',
+      advice: 'Помітив усмішку? Не коментуй — просто всміхнися у відповідь.' },
+    { name: 'Таємна турбота', temp: '+12°', h: 55, color: '#c4a5ff',
+      desc: '«Випадково» має парасолю, коли дощ. «Просто зайве» купила твоє улюблене. Знає твій розклад краще за тебе — але ж не думай, що їй небайдуже.',
+      quote: '«Я просто проходила повз магазин.»', mean: '«Я думала про тебе дорогою.»',
+      advice: 'Дякуй щиро — і теж роби щось миле «випадково».' },
+    { name: 'Зворотний цун', temp: '+25°', h: 78, color: '#ff9ecb',
+      desc: 'Коли ти поруч, колючість повертається з новою силою. Так вона захищає те, що вже стало дорогим: показати справжню себе страшніше, ніж здаватися колючою.',
+      quote: '«Не думай, що я без тебе не впораюсь!»', mean: '«Я вже не хочу бути без тебе.»',
+      advice: 'Не сперечайся зі словами — обійми й скажи, що ти поруч.' },
+    { name: 'ДЕРЕ наодинці', temp: '+37°', h: 100, color: '#ff5c9e',
+      desc: 'Броня зникає. З\'являються обійми, тихі розмови, «я скучила» і твоє фото на підлокітнику. Колючість не зникла — вона просто більше не між вами.',
+      quote: '«Я тебе... ну... кохаю. Але це нічого не значить!»', mean: '«Ти — мій. І це значить усе.»',
+      advice: 'Будь поруч. Це все, що їй потрібно. І скажи, що любиш її теж.' }
+  ];
+  const panel = $('.stg-panel');
+  function pick(i){
+    btns.forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('passed', j < i); });
+    fill.style.width = (i / (data.length - 1) * 100) + '%';
+    const d = data[i];
+    $('#stgNum').textContent = String(i + 1).padStart(2, '0');
+    $('#stgName').textContent = d.name;
+    $('#stgDesc').textContent = d.desc;
+    $('#stgQuote').textContent = d.quote;
+    $('#stgMean').textContent = d.mean;
+    $('#stgAdvice').textContent = d.advice;
+    $('#thermoFill').style.height = d.h + '%';
+    $('#thermoVal').textContent = d.temp;
+    if (panel) { panel.classList.remove('pop'); void panel.offsetWidth; panel.classList.add('pop'); }
+  }
+  btns.forEach(b => b.addEventListener('click', () => pick(+b.dataset.i)));
+  pick(0);
+})();
+
+/* ---------- quiz ---------- */
+(() => {
+  const qEl = $('#quizQ');
+  if (!qEl) return;
+  const optsEl = $('#quizOpts'), fbEl = $('#quizFb'), nextBtn = $('#quizNext');
+  const progEl = $('#quizProg'), scoreEl = $('#quizScore');
+  const Q = [
+    { q: '«Не думай, що я це для тебе готувала!» — що це означає?',
+      opts: ['Вона справді готувала не для тебе', 'Вона готувала для тебе і хвилювалася', 'Вона хоче, щоб ти більше не приходив', 'Це був експеримент над твоїм шлунком'],
+      a: 1,
+      why: 'Заперечення тут — пароль: вона готувала саме для тебе, а «не думай» — спроба зберегти гордість.' },
+    { q: '«Та йди вже, чого стоїш?» — це перекладається як...',
+      opts: ['Залишся. Будь ласка.', 'Справді йди, вона зайнята', 'Вона тебе навіть не помітила', 'Їй треба винести сміття'],
+      a: 0,
+      why: '«Йди» в її словнику часто означає «залишся» — особливо якщо вона при цьому не відводить погляду.' },
+    { q: 'Вона сказала «Ти такий дурень» і почервоніла. Це...',
+      opts: ['Привід для образи', 'Оцінка твого інтелекту', '«Ти мені подобаєшся. Дуже.»', 'Просто втома'],
+      a: 2,
+      why: 'Почервонілі щоки — справжній переклад: їй соромно за те, що ти їй подобаєшся.' },
+    { q: 'Як зрозуміти, що цундере поруч по-справжньому щаслива?',
+      opts: ['Вона голосно сміється й обіймає', 'Червоніє, усміхається краєчком губ і не відходить', 'Каже «мені все одно»', 'Мовчить і дивиться в телефон'],
+      a: 1,
+      why: 'Її щастя тихе: червоні щоки, ледь помітна усмішка і бажання залишатися поруч.' }
+  ];
+  const L = ['A', 'B', 'C', 'D'];
+  let qi = 0, score = 0, answered = false, finished = false;
+
+  function render(){
+    answered = false; finished = false;
+    const q = Q[qi];
+    qEl.textContent = q.q;
+    optsEl.classList.remove('hidden', 'locked');
+    optsEl.innerHTML = '';
+    q.opts.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt';
+      const l = document.createElement('span'); l.className = 'ltr'; l.textContent = L[i];
+      const s = document.createElement('span'); s.textContent = o;
+      b.append(l, s);
+      b.addEventListener('click', () => answer(i));
+      optsEl.appendChild(b);
+    });
+    fbEl.className = 'quiz-fb'; fbEl.textContent = '';
+    nextBtn.disabled = true; nextBtn.textContent = 'Далі →';
+    progEl.textContent = 'Питання ' + (qi + 1) + ' / ' + Q.length;
+    scoreEl.textContent = 'Рахунок: ' + score + ' / ' + Q.length;
+  }
+  function answer(i){
+    if (answered) return;
+    answered = true;
+    const q = Q[qi];
+    const btns = $$('.opt', optsEl);
+    btns.forEach((b, j) => {
+      b.disabled = true;
+      if (j === q.a) b.classList.add('correct');
+      if (j === i && i !== q.a) b.classList.add('wrong');
+    });
+    optsEl.classList.add('locked');
+    const ok = i === q.a;
+    if (ok) score++;
+    fbEl.className = 'quiz-fb show ' + (ok ? 'ok' : 'bad');
+    fbEl.innerHTML = ok
+      ? '<b>Правильно!</b> ' + q.why
+      : '<b>Неправильно.</b> Правильна відповідь — ' + L[q.a] + '. ' + q.why;
+    scoreEl.textContent = 'Рахунок: ' + score + ' / ' + Q.length;
+    nextBtn.disabled = false;
+    nextBtn.textContent = qi === Q.length - 1 ? 'Подивитися результат →' : 'Далі →';
+  }
+  function showResult(){
+    finished = true;
+    qEl.textContent = '';
+    optsEl.classList.add('hidden');
+    let title, note;
+    if (score === Q.length) { title = score + ' / ' + Q.length + ' — ти справжній перекладач цундере ❤'; note = 'Ти читаєш її між рядків, як рідну мову. Вона обрала правильного хлопця.'; }
+    else if (score === Q.length - 1) { title = score + ' / ' + Q.length + ' — майже вільно!'; note = 'Ще одна деталь — і ти читатимеш її без словника. Підказка: дивись на щоки, а не на слова.'; }
+    else { title = score + ' / ' + Q.length + ' — час повторити словник'; note = 'Перечитай слайд «Словник перекладу». Насправді «дурень» — то комплімент, а «відчепись» — запрошення залишитися.'; }
+    qEl.textContent = title;
+    qEl.style.fontSize = '30px';
+    fbEl.className = 'quiz-fb show ' + (score >= 3 ? 'ok' : 'bad');
+    fbEl.innerHTML = '<b>' + note + '</b>';
+    progEl.textContent = 'Результат';
+    nextBtn.disabled = false; nextBtn.textContent = '↺ Пройти ще раз';
+  }
+  nextBtn.addEventListener('click', () => {
+    if (!answered && !finished) return;
+    if (finished) { qEl.style.fontSize = ''; qi = 0; score = 0; render(); return; }
+    if (qi < Q.length - 1) { qi++; render(); return; }
+    showResult();
+  });
+  onChange(n => {
+    if (n === 9) {
+      // always restart quiz only when entering fresh? keep state, just ensure rendered
+    }
+  });
+  render();
+})();
+
+/* ---------- ecg ---------- */
+(() => {
+  const cv = $('#ecgCanvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, raf = 0, t0 = 0, lastT = 0;
+  function size(){
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = cv.clientWidth || 580; H = cv.clientHeight || 322;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function gauss(x, c, w){ const d = (x - c) / w; return Math.exp(-0.5 * d * d); }
+  function ecg(ph){
+    let y = 0.045 * gauss(ph, 0.16, 0.035);
+    y -= 0.14 * gauss(ph, 0.285, 0.013);
+    y += 1.0 * gauss(ph, 0.325, 0.011);
+    y -= 0.28 * gauss(ph, 0.372, 0.016);
+    y += 0.24 * gauss(ph, 0.56, 0.05);
+    return y;
+  }
+  function path(pts){
+    ctx.beginPath();
+    pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  }
+  function draw(now){
+    if (!lastT) lastT = now;
+    const dt = Math.min(50, now - lastT) / 1000;
+    lastT = now;
+    t0 += dt * 72;
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(255,255,255,.05)';
+    ctx.beginPath();
+    for (let x = 0.5; x < W; x += 26) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+    for (let y = 0.5; y < H; y += 26) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+    ctx.stroke();
+    const period = Math.max(300, W * 0.66);
+    const mid = H * 0.64, amp = H * 0.4;
+    const pts = [];
+    for (let x = -2; x <= W + 2; x += 2) {
+      const ph = ((((x + t0) % period) + period) % period) / period;
+      pts.push([x, mid - ecg(ph) * amp]);
+    }
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,92,158,.95)'; ctx.shadowBlur = 16;
+    ctx.strokeStyle = '#ff5c9e'; ctx.lineWidth = 3;
+    path(pts); ctx.stroke();
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(255,228,242,.92)'; ctx.lineWidth = 1.3;
+    path(pts); ctx.stroke();
+    const peakPh = 0.325;
+    let sx = (peakPh * period - (t0 % period)) % period;
+    if (sx < 0) sx += period;
+    for (let k = -1; k <= 1; k++) {
+      const px = sx + k * period;
+      if (px >= 4 && px <= W - 4) {
+        const py = mid - ecg(peakPh) * amp;
+        ctx.save();
+        ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 16;
+        ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffd166'; ctx.fill();
+        ctx.restore();
+      }
+    }
+    raf = requestAnimationFrame(draw);
+  }
+  onChange(n => {
+    if (n === 7) { if (!raf) { lastT = 0; raf = requestAnimationFrame(draw); } }
+    else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  });
+  size();
+  addEventListener('resize', size);
+})();
+
+/* ---------- final heart ---------- */
+(() => {
+  const btn = $('#heartBtn'), zone = $('#heartZone'), msg = $('#finalMsg'), hint = $('#heartHint');
+  if (!btn) return;
+  let count = 0;
+  btn.addEventListener('click', () => {
+    zone.classList.add('loved');
+    msg.classList.add('show');
+    hint.textContent = count ? 'і ще раз ❤' : 'вона почула ❤';
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement('span');
+      s.className = 'fly';
+      s.textContent = i % 3 === 0 ? '♥' : i % 5 === 0 ? '💖' : '❤';
+      const ang = Math.random() * Math.PI * 2, dist = 80 + Math.random() * 170;
+      s.style.setProperty('--x', (Math.cos(ang) * dist).toFixed(0) + 'px');
+      s.style.setProperty('--y', (Math.sin(ang) * dist - 30).toFixed(0) + 'px');
+      s.style.setProperty('--s', (0.6 + Math.random() * 1.0).toFixed(2));
+      s.style.setProperty('--r', (Math.random() * 180 - 90).toFixed(0) + 'deg');
+      s.style.animationDelay = (Math.random() * 0.16).toFixed(2) + 's';
+      zone.appendChild(s);
+      setTimeout(() => s.remove(), 2300);
+    }
+    count++;
+  });
+})();
+
+
+/* nav */
+$('#prevBtn').addEventListener('click', () => go(cur - 1));
+$('#nextBtn').addEventListener('click', () => go(cur + 1));
+function toggleFs(){
+  try {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  } catch (e) {}
+}
+$('#fsBtn').addEventListener('click', toggleFs);
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if (t && t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
+  if ((e.key === ' ' || e.key === 'Enter') && t && t.closest && t.closest('button')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  else if (e.key === ' ') { e.preventDefault(); go(cur + 1); }
+  else if (e.key === 'Home') { e.preventDefault(); go(0); }
+  else if (e.key === 'End') { e.preventDefault(); go(total - 1); }
+  else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFs(); }
+});
+/* swipe */
+let tx = 0, ty = 0;
+addEventListener('touchstart', e => { const p = e.changedTouches[0]; tx = p.clientX; ty = p.clientY; }, {passive: true});
+addEventListener('touchend', e => {
+  const p = e.changedTouches[0];
+  const dx = p.clientX - tx, dy = p.clientY - ty;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1));
+}, {passive: true});
+addEventListener('hashchange', () => {
+  const h = parseInt(location.hash.slice(1), 10);
+  if (h >= 1 && h <= total && h - 1 !== cur) go(h - 1, true);
+});
+
+/* petals */
+(() => {
+  const cv = $('#petals');
+  const ctx = cv.getContext('2d');
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = 1280, H = 720;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.scale(dpr, dpr);
+  const cols = ['#ff8fc7', '#ff5c9e', '#c4a5ff', '#ffd3e7', '#ffe9a8'];
+  const P = [];
+  for (let i = 0; i < 24; i++) {
+    P.push({
+      x: Math.random() * W, y: Math.random() * H,
+      s: 3.5 + Math.random() * 6, sp: 0.25 + Math.random() * 0.55,
+      rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.02,
+      ph: Math.random() * Math.PI * 2, sw: 0.5 + Math.random() * 1.3,
+      a: 0.25 + Math.random() * 0.4, c: cols[i % cols.length],
+      heart: Math.random() < 0.22
+    });
+  }
+  let last = performance.now();
+  function petal(p, cx, cy){
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(p.rot);
+    ctx.beginPath();
+    if (p.heart) {
+      ctx.moveTo(0, p.s * 0.9);
+      ctx.bezierCurveTo(-p.s * 1.5, -p.s * 0.2, -p.s * 0.8, -p.s * 1.3, 0, -p.s * 0.45);
+      ctx.bezierCurveTo(p.s * 0.8, -p.s * 1.3, p.s * 1.5, -p.s * 0.2, 0, p.s * 0.9);
+    } else {
+      ctx.moveTo(0, -p.s);
+      ctx.bezierCurveTo(p.s * 0.95, -p.s * 0.25, p.s * 0.65, p.s * 0.85, 0, p.s);
+      ctx.bezierCurveTo(-p.s * 0.65, p.s * 0.85, -p.s * 0.95, -p.s * 0.25, 0, -p.s);
+    }
+    ctx.closePath(); ctx.globalAlpha = p.a; ctx.fillStyle = p.c; ctx.fill();
+    ctx.restore();
+  }
+  function frame(now){
+    const dt = Math.min(40, now - last) / 16.67; last = now;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.ph += 0.014 * dt; p.rot += p.vr * dt;
+      p.y += p.sp * dt; p.x += Math.sin(p.ph) * p.sw * dt * 0.5 - 0.08 * dt;
+      if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+      if (p.x < -20) p.x = W + 20;
+      petal(p, p.x, p.y);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* init */
+const hm = location.hash.match(/^#(\d+)/);
+go(hm ? Math.max(0, Math.min(total - 1, parseInt(hm[1], 10) - 1)) : 0, true);
+})();
+</script>
+</body>
+</html>
